@@ -4,6 +4,7 @@
 #include <string>
 class CartItem {
 public:
+    static constexpr int MaxQuantity = 1'000'000;
     CartItem(std::string productId, std::string name, double unitPrice, int quantity);
     const std::string& productId() const noexcept;
     const std::string& name() const noexcept;
@@ -22,4 +23,5 @@ private:
     std::unique_ptr<Customization> customization_;
     std::string customizationDescription_;
 };
+
 
