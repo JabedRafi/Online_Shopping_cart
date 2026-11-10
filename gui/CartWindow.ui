@@ -6,6 +6,7 @@
   <property name="minimumSize"><size><width>900</width><height>650</height></size></property>
   <property name="styleSheet"><string notr="true">
 QMainWindow, QWidget#centralwidget { background: #f5f7f6; color: #17231f; font-family: "Segoe UI"; font-size: 10pt; }
+QWidget { color: #17231f; }
 QFrame#headerFrame { background: #12372d; border-radius: 14px; }
 QLabel#brandLabel { color: #b9e5d4; font-size: 10pt; font-weight: 600; }
 QLabel#titleLabel { color: white; font-size: 23pt; font-weight: 700; }
@@ -13,7 +14,8 @@ QLabel#subtitleLabel { color: #d1e2db; font-size: 10pt; }
 QFrame#catalogFrame, QFrame#cartFrame { background: white; border: 1px solid #e3e9e6; border-radius: 12px; }
 QLabel#sectionTitle { font-size: 14pt; font-weight: 700; color: #17231f; }
 QLabel#mutedLabel { color: #687770; }
-QComboBox, QSpinBox, QLineEdit { background: #ffffff; border: 1px solid #d6dfda; border-radius: 7px; padding: 9px 10px; min-height: 20px; }
+QComboBox, QSpinBox, QLineEdit { color: #17231f; background: #ffffff; border: 1px solid #d6dfda; border-radius: 7px; padding: 9px 10px; min-height: 20px; selection-color: #ffffff; selection-background-color: #178052; }
+QComboBox QAbstractItemView { color: #17231f; background: #ffffff; selection-color: #173629; selection-background-color: #e3f3ea; outline: 0; }
 QComboBox:focus, QSpinBox:focus, QLineEdit:focus { border: 1px solid #27845d; }
 QPushButton { background: #edf3ef; border: 0; border-radius: 7px; padding: 10px 15px; color: #244238; font-weight: 600; }
 QPushButton:hover { background: #dfeae3; }
@@ -21,9 +23,9 @@ QPushButton#addButton, QPushButton#checkoutButton { color: white; background: #1
 QPushButton#addButton:hover, QPushButton#checkoutButton:hover { background: #126a43; }
 QPushButton#removeButton { color: #a43e3e; background: #fff1ef; }
 QPushButton#removeButton:hover { background: #ffe3df; }
-QTableWidget { background: white; border: 0; gridline-color: #edf1ef; selection-background-color: #e3f3ea; selection-color: #173629; alternate-background-color: #fafcfb; }
+QTableWidget { color: #17231f; background: white; border: 0; gridline-color: #edf1ef; selection-background-color: #e3f3ea; selection-color: #173629; alternate-background-color: #fafcfb; }
 QHeaderView::section { background: #f5f8f6; color: #607068; border: 0; border-bottom: 1px solid #e3e9e6; padding: 11px 8px; font-weight: 600; }
-QLabel#summaryValue { color: #16744b; font-size: 20pt; font-weight: 700; }
+QLabel#summaryLabel { color: #16744b; font-size: 14pt; font-weight: 700; }
 QLabel#statusLabel { color: #687770; }
   </string></property>
   <widget class="QWidget" name="centralwidget">
@@ -51,7 +53,7 @@ QLabel#statusLabel { color: #687770; }
         <item><widget class="QComboBox" name="customCombo"><property name="minimumSize"><size><width>190</width><height>40</height></size></property>
          <item><property name="text"><string>No customization</string></property></item><item><property name="text"><string>Gift wrap (+$2.00)</string></property></item><item><property name="text"><string>Engraving (+$5.00)</string></property></item>
         </widget></item>
-        <item><widget class="QLineEdit" name="engravingEdit"><property name="minimumSize"><size><width>220</width><height>40</height></size></property><property name="placeholderText"><string>Engraving text (1–30 characters)</string></property><property name="maxLength"><number>30</number></property></widget></item>
+        <item><widget class="QLineEdit" name="engravingEdit"><property name="minimumSize"><size><width>220</width><height>40</height></size></property><property name="placeholderText"><string>Choose Engraving above to enter text</string></property><property name="maxLength"><number>30</number></property></widget></item>
         <item><widget class="QLabel" name="mutedLabel"><property name="text"><string>Personalization is optional</string></property></widget></item>
        </layout></item>
       </layout>

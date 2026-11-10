@@ -61,6 +61,9 @@ CartWindow::CartWindow(QWidget* parent)
     connect(ui_->customCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
             ui_->engravingEdit, [this](int option) {
                 ui_->engravingEdit->setEnabled(option == 2);
+                ui_->engravingEdit->setPlaceholderText(
+                    option == 2 ? "Engraving text (1–30 characters)"
+                                : "Choose Engraving above to enter text");
             });
     connect(ui_->cartTable, &QTableWidget::itemSelectionChanged,
             this, &CartWindow::selectionChanged);
@@ -121,8 +124,18 @@ void CartWindow::removeSelected() {
     }
 
     const QString name = QString::fromStdString(cart_.items()[row].name());
-    if (QMessageBox::question(this, "Remove item", QString("Remove %1 from your cart?").arg(name))
-        != QMessageBox::Yes) {
+    QMessageBox confirmation(this);
+    confirmation.setIcon(QMessageBox::Question);
+    confirmation.setWindowTitle("Remove item");
+    confirmation.setText(QString("Remove %1 from your cart?").arg(name));
+    confirmation.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+    confirmation.setDefaultButton(QMessageBox::No);
+    confirmation.setStyleSheet(
+        "QMessageBox { background: #ffffff; color: #17231f; }"
+        "QMessageBox QLabel { color: #17231f; min-width: 240px; }"
+        "QMessageBox QPushButton { color: #244238; background: #edf3ef; border: 0; "
+        "border-radius: 7px; padding: 8px 18px; }");
+    if (confirmation.exec() != QMessageBox::Yes) {
         return;
     }
 
