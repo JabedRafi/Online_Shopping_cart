@@ -1,30 +1,44 @@
 # Shopping Cart Management System
 
-COP 3003 C++17 desktop shopping cart using Qt Widgets. Cart rules and file persistence live in a GUI independent library; the Qt window is enabled automatically when Qt 5 or 6 Widgets is available.
+A beginner-friendly C++17 desktop shopping cart built with Qt Widgets. The interface uses a Qt Designer form, while the cart rules and file persistence live in a separate C++ library.
 
-## Requirements
+## What the app can do
+
+- Browse a small product catalog and add products to the cart.
+- Change the selected product's quantity or apply gift wrap and engraving.
+- Review unit prices, customizations, line totals, product count, unit count, and subtotal.
+- Save a cart to a text file and load it again later.
+
+## What you need
 
 - CMake 3.16 or newer.
-- A C++17 compiler supported by the selected Qt version (for Qt 6, use a current MinGW-w64 toolchain matching the Qt kit).
-- Qt Widgets 5 or 6 for the desktop GUI. Without Qt, CMake still builds the core and tests.
+- C++17 compiler.
+- Qt 5 or Qt 6 with the **Widgets** component.
+- On Windows, use a compiler kit that matches the Qt kit. For example, a Qt MinGW kit must be paired with its matching MinGW compiler.
 
-The environment originally inspected for this project has MinGW.org GCC 6.3 and no CMake or Qt tools on `PATH`, so the full build has not been verified there. Install a Qt-supported MinGW-w64 kit and CMake before building the GUI.
+## Build on Windows
 
-## Build
+Open PowerShell in this project folder. Replace the sample Qt path with the Qt kit installed on your computer:
 
 ```powershell
 cmake -S . -B build -DCMAKE_PREFIX_PATH="C:/Qt/6.x.x/mingw_64"
 cmake --build build --config Release
-ctest --test-dir build --output-on-failure
 ```
 
-For a Qt 5 kit, point `CMAKE_PREFIX_PATH` at that kit's root. Open `build/shopping_cart.exe` (location can vary by generator). Save and Load let you select a cart file; the default sample path is `data/cart.txt` from the working directory.
+Run `shopping_cart.exe` from the generated build folder. Its exact location depends on the CMake generator and Qt kit.
+
+To use Visual Studio's compiler, install a Qt kit built for MSVC and use the matching Qt path. Do not mix an MSVC compiler with a MinGW Qt kit.
+
+## First Qt project? Start here
+
+Read [docs/Qt-Beginner-Guide.md](docs/Qt-Beginner-Guide.md) for a quick tour of Qt Designer, signals and slots, the C++ window class, and the core shopping cart code.
 
 ## Project layout
 
-- `include/`, `src/`: domain model, cart operations, and persistence.
-- `gui/`: Qt main window and designer form.
-- `tests/`: small assertion-based core test executable.
-- `docs/`: requirements, design, UML, and verification notes.
-- `data/`: sample cart data.
+- `gui/CartWindow.ui`: the visual layout, editable in Qt Designer.
+- `gui/CartWindow.h` and `gui/CartWindow.cpp`: button actions and updates to the visible cart.
+- `include/` and `src/`: products, cart rules, customizations, and file saving/loading.
+- `tests/`: checks for the GUI-independent shopping cart core.
+- `docs/`: product requirements, architecture, UML, and the Qt beginner guide.
+- `data/cart.txt`: a sample cart file.
 
