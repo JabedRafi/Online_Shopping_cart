@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CartWindow</class>
+ <widget class="QMainWindow" name="CartWindow">
+  <property name="windowTitle"><string>Market · Shopping Cart</string></property>
+  <property name="minimumSize"><size><width>900</width><height>650</height></size></property>
+  <property name="styleSheet"><string notr="true">
+QMainWindow, QWidget#centralwidget { background: #f5f7f6; color: #17231f; font-family: "Segoe UI"; font-size: 10pt; }
+QWidget { color: #17231f; }
+QFrame#headerFrame { background: #12372d; border-radius: 14px; }
+QLabel#brandLabel { color: #b9e5d4; font-size: 10pt; font-weight: 600; }
+QLabel#titleLabel { color: white; font-size: 23pt; font-weight: 700; }
+QLabel#subtitleLabel { color: #d1e2db; font-size: 10pt; }
+QFrame#catalogFrame, QFrame#cartFrame { background: white; border: 1px solid #e3e9e6; border-radius: 12px; }
+QLabel#sectionTitle { font-size: 14pt; font-weight: 700; color: #17231f; }
+QLabel#mutedLabel { color: #687770; }
+QComboBox, QSpinBox, QLineEdit { color: #17231f; background: #ffffff; border: 1px solid #d6dfda; border-radius: 7px; padding: 9px 10px; min-height: 20px; selection-color: #ffffff; selection-background-color: #178052; }
+QComboBox QAbstractItemView { color: #17231f; background: #ffffff; selection-color: #173629; selection-background-color: #e3f3ea; outline: 0; }
+QComboBox:focus, QSpinBox:focus, QLineEdit:focus { border: 1px solid #27845d; }
+QPushButton { background: #edf3ef; border: 0; border-radius: 7px; padding: 10px 15px; color: #244238; font-weight: 600; }
+QPushButton:hover { background: #dfeae3; }
+QPushButton#addButton, QPushButton#checkoutButton { color: white; background: #178052; }
+QPushButton#addButton:hover, QPushButton#checkoutButton:hover { background: #126a43; }
+QPushButton#removeButton { color: #a43e3e; background: #fff1ef; }
+QPushButton#removeButton:hover { background: #ffe3df; }
+QTableWidget { color: #17231f; background: white; border: 0; gridline-color: #edf1ef; selection-background-color: #e3f3ea; selection-color: #173629; alternate-background-color: #fafcfb; }
+QHeaderView::section { background: #f5f8f6; color: #607068; border: 0; border-bottom: 1px solid #e3e9e6; padding: 11px 8px; font-weight: 600; }
+QLabel#summaryLabel { color: #16744b; font-size: 14pt; font-weight: 700; }
+QLabel#statusLabel { color: #687770; }
+  </string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="leftMargin"><number>28</number></property><property name="topMargin"><number>24</number></property><property name="rightMargin"><number>28</number></property><property name="bottomMargin"><number>24</number></property><property name="spacing"><number>16</number></property>
+    <item>
+     <widget class="QFrame" name="headerFrame"><property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QVBoxLayout" name="headerLayout"><property name="leftMargin"><number>24</number></property><property name="topMargin"><number>20</number></property><property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>20</number></property><property name="spacing"><number>5</number></property>
+       <item><widget class="QLabel" name="brandLabel"><property name="text"><string>MARKET  /  YOUR STORE</string></property></widget></item>
+       <item><widget class="QLabel" name="titleLabel"><property name="text"><string>Shopping cart</string></property></widget></item>
+       <item><widget class="QLabel" name="subtitleLabel"><property name="text"><string>Choose your items, personalize them, and review your order.</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="catalogFrame"><property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QVBoxLayout" name="catalogLayout"><property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>16</number></property><property name="spacing"><number>10</number></property>
+       <item><widget class="QLabel" name="sectionTitle"><property name="text"><string>Add an item</string></property></widget></item>
+       <item><layout class="QHBoxLayout" name="productLayout"><property name="spacing"><number>10</number></property>
+        <item><widget class="QComboBox" name="productCombo"><property name="minimumSize"><size><width>250</width><height>42</height></size></property><property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property></widget></item>
+        <item><widget class="QSpinBox" name="quantitySpin"><property name="minimumSize"><size><width>96</width><height>42</height></size></property><property name="minimum"><number>1</number></property><property name="maximum"><number>1000000</number></property><property name="value"><number>1</number></property></widget></item>
+        <item><widget class="QPushButton" name="addButton"><property name="minimumSize"><size><width>130</width><height>42</height></size></property><property name="text"><string>＋  Add to cart</string></property></widget></item>
+       </layout></item>
+       <item><layout class="QHBoxLayout" name="customLayout"><property name="spacing"><number>10</number></property>
+        <item><widget class="QComboBox" name="customCombo"><property name="minimumSize"><size><width>190</width><height>40</height></size></property>
+         <item><property name="text"><string>No customization</string></property></item><item><property name="text"><string>Gift wrap (+$2.00)</string></property></item><item><property name="text"><string>Engraving (+$5.00)</string></property></item>
+        </widget></item>
+        <item><widget class="QLineEdit" name="engravingEdit"><property name="minimumSize"><size><width>220</width><height>40</height></size></property><property name="placeholderText"><string>Choose Engraving above to enter text</string></property><property name="maxLength"><number>30</number></property></widget></item>
+        <item><widget class="QLabel" name="mutedLabel"><property name="text"><string>Personalization is optional</string></property></widget></item>
+       </layout></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="cartFrame"><property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QVBoxLayout" name="cartLayout"><property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>14</number></property><property name="spacing"><number>10</number></property>
+       <item><layout class="QHBoxLayout" name="cartHeadingLayout"><item><widget class="QLabel" name="cartTitleLabel"><property name="text"><string>Items in your cart</string></property><property name="styleSheet"><string>font-size: 14pt; font-weight: 700;</string></property></widget></item><item><spacer name="headingSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="loadButton"><property name="text"><string>Load cart</string></property></widget></item><item><widget class="QPushButton" name="saveButton"><property name="text"><string>Save cart</string></property></widget></item></layout></item>
+       <item><widget class="QTableWidget" name="cartTable"><property name="minimumSize"><size><width>0</width><height>190</height></size></property><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="alternatingRowColors"><bool>true</bool></property><property name="showGrid"><bool>false</bool></property><property name="columnCount"><number>5</number></property><property name="rowCount"><number>0</number></property><column><property name="text"><string>Product</string></property></column><column><property name="text"><string>Unit price</string></property></column><column><property name="text"><string>Qty</string></property></column><column><property name="text"><string>Customization</string></property></column><column><property name="text"><string>Total</string></property></column></widget></item>
+       <item><layout class="QHBoxLayout" name="actionLayout"><property name="spacing"><number>8</number></property><item><widget class="QPushButton" name="updateButton"><property name="text"><string>Update selected item</string></property></widget></item><item><widget class="QPushButton" name="removeButton"><property name="text"><string>Remove item</string></property></widget></item><item><spacer name="actionSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>30</width><height>20</height></size></property></spacer></item><item><widget class="QLabel" name="summaryLabel"><property name="text"><string>Subtotal: $0.00</string></property><property name="styleSheet"><string>font-size: 12pt; font-weight: 700;</string></property></widget></item></layout></item>
+       <item><widget class="QLabel" name="statusLabel"><property name="text"><string>Your cart is empty. Add an item to get started.</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/><connections/>
+</ui>
+
